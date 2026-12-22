@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demo Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Welcome to Dashboard</h1>
+
+        <h3>Selected Role: {{ role_name }}</h3>
+
+        {% if role == "Admin" %}
+            <p class="success">Admin access enabled.</p>
+            <a href="/admin?role=Admin">Open Admin Page</a>
+
+        {% elif role == "User" %}
+            <p class="info">Regular user access enabled.</p>
+
+        {% else %}
+            <p class="warning">Guest access enabled.</p>
+        {% endif %}
+
+        <h3>Announcements</h3>
+
+        {% for item in announcements %}
+            <p>{{ item }}</p>
+        {% endfor %}
+
+        <a href="/">Back to Home</a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Access Control Training Lab</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Access Control Training Lab</h1>
+        <p>Role-Based Access Control Demo</p>
+
+        <h3>Select a Demo Role</h3>
+
+        <form action="/dashboard" method="POST">
+            <select name="role" required>
+                {% for role in users %}
+                    <option value="{{ role }}">{{ role }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Open Dashboard</button>
+        </form>
+
+        <p class="note">
+            Educational demo application.
+        </p>
+    </div>
+
+</body>
+</html>
